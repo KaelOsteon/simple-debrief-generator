@@ -4,7 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AVL Debrief Generator</title>
+<meta name="theme-color" content="#101d35">
+<meta name="description" content="AVL Debrief Generator - LSPD Advocacy & Legal Affairs Division">
+<title>AVL Debrief Generator | Kael Osteon</title>
+
 <style>
 :root {
   --navy: #101d35;
@@ -16,39 +19,48 @@
   --muted: #6b7280;
   --border: #dce1e8;
 }
+
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font-family: Arial, sans-serif;
 }
+
 header {
   background: var(--navy);
   color: white;
   padding: 28px 20px;
   border-bottom: 4px solid var(--gold);
 }
+
 .header-inner, main, footer {
   max-width: 950px;
   margin: auto;
 }
+
 .brand {
   color: var(--gold);
   font-size: 12px;
   letter-spacing: 2px;
   font-weight: bold;
 }
+
 header h1 {
   margin: 10px 0 5px;
   font-size: 26px;
 }
+
 header p {
   margin: 0;
   color: #cbd5e1;
   font-size: 13px;
 }
+
 main { padding: 24px 16px 40px; }
+
 .card {
   background: var(--white);
   border: 1px solid var(--border);
@@ -57,6 +69,7 @@ main { padding: 24px 16px 40px; }
   margin-bottom: 18px;
   box-shadow: 0 3px 12px #17203308;
 }
+
 .card h2 {
   font-size: 17px;
   margin: 0 0 18px;
@@ -64,19 +77,24 @@ main { padding: 24px 16px 40px; }
   border-bottom: 1px solid var(--border);
   padding-bottom: 12px;
 }
+
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 15px;
 }
+
 .field { margin-bottom: 15px; }
+
 .field:last-child { margin-bottom: 0; }
+
 label {
   display: block;
   font-size: 13px;
   font-weight: bold;
   margin-bottom: 7px;
 }
+
 input, textarea, select {
   width: 100%;
   padding: 11px 12px;
@@ -87,25 +105,30 @@ input, textarea, select {
   background: white;
   color: var(--text);
 }
+
 textarea {
   min-height: 105px;
   resize: vertical;
   line-height: 1.5;
 }
+
 input:focus, textarea:focus, select:focus {
   outline: 2px solid #c5a45e55;
   border-color: var(--gold);
 }
+
 .hint {
   color: var(--muted);
   font-size: 12px;
   margin-top: 6px;
 }
+
 .actions {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
 }
+
 button {
   border: 0;
   border-radius: 7px;
@@ -114,27 +137,50 @@ button {
   font-weight: bold;
   font-size: 14px;
 }
+
 .primary { background: var(--navy); color: white; }
 .secondary { background: #e8edf3; color: var(--navy); }
 .gold { background: var(--gold); color: #172033; }
+
 button:hover { filter: brightness(.95); }
+
+button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
 #result {
   min-height: 300px;
   background: #fbfcfe;
   font-family: Arial, sans-serif;
   line-height: 1.7;
 }
+
 .result-note {
   font-size: 12px;
   color: var(--muted);
   margin: 0 0 12px;
 }
+
 footer {
-  padding: 0 16px 25px;
+  padding: 25px 16px 30px;
   text-align: center;
   color: var(--muted);
   font-size: 12px;
+  line-height: 1.8;
 }
+
+footer strong {
+  color: var(--navy);
+  font-size: 13px;
+}
+
+.footer-brand {
+  color: var(--gold);
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
 @media(max-width:650px) {
   .grid { grid-template-columns: 1fr; gap: 0; }
   .card { padding: 17px; }
@@ -145,6 +191,7 @@ footer {
 </head>
 
 <body>
+
 <header>
   <div class="header-inner">
     <div class="brand">LOS SANTOS POLICE DEPARTMENT</div>
@@ -154,29 +201,36 @@ footer {
 </header>
 
 <main>
+
   <section class="card">
     <h2>01 — Informasi Perkara</h2>
+
     <div class="grid">
       <div class="field">
         <label for="mdt">Nomor MDT</label>
         <input id="mdt" placeholder="Contoh: MDT 20988">
       </div>
+
       <div class="field">
         <label for="date">Tanggal Kejadian</label>
         <input id="date" type="date">
       </div>
+
       <div class="field">
         <label for="location">Lokasi Kejadian</label>
         <input id="location" placeholder="Lokasi kejadian">
       </div>
+
       <div class="field">
         <label for="suspect">Nama Tersangka</label>
         <input id="suspect" placeholder="Nama tersangka">
       </div>
+
       <div class="field">
         <label for="attorney">Nama LSPD Attorney</label>
         <input id="attorney" placeholder="Nama attorney">
       </div>
+
       <div class="field">
         <label for="ic">Incident Commander / Petugas</label>
         <input id="ic" placeholder="Nama atau callsign petugas">
@@ -186,55 +240,76 @@ footer {
 
   <section class="card">
     <h2>02 — Kronologi Kejadian</h2>
+
     <div class="field">
       <label for="beginning">Awal Kejadian</label>
-      <textarea id="beginning" placeholder="Jelaskan bagaimana kejadian diketahui atau ditemukan petugas..."></textarea>
+      <textarea id="beginning"
+        placeholder="Jelaskan bagaimana kejadian diketahui atau ditemukan petugas..."></textarea>
     </div>
+
     <div class="field">
       <label for="chronology">Kronologi Lengkap</label>
-      <textarea id="chronology" placeholder="Tuliskan urutan kejadian secara kronologis berdasarkan laporan dan fakta yang tersedia..."></textarea>
+      <textarea id="chronology"
+        placeholder="Tuliskan urutan kejadian secara kronologis berdasarkan laporan dan fakta yang tersedia..."></textarea>
     </div>
+
     <div class="field">
       <label for="action">Tindakan Petugas</label>
-      <textarea id="action" placeholder="Jelaskan tindakan petugas, pengejaran, pengamanan, penangkapan, atau tindakan lainnya..."></textarea>
+      <textarea id="action"
+        placeholder="Jelaskan tindakan petugas, pengejaran, pengamanan, penangkapan, atau tindakan lainnya..."></textarea>
     </div>
+
     <div class="field">
       <label for="arrest">Proses Penangkapan dan Pemeriksaan</label>
-      <textarea id="arrest" placeholder="Jelaskan proses penangkapan, pemeriksaan, dan penggeledahan jika tersedia..."></textarea>
+      <textarea id="arrest"
+        placeholder="Jelaskan proses penangkapan, pemeriksaan, dan penggeledahan jika tersedia..."></textarea>
     </div>
   </section>
 
   <section class="card">
     <h2>03 — Barang Bukti dan Dokumentasi</h2>
+
     <div class="field">
       <label for="evidence">Daftar Barang Bukti</label>
-      <textarea id="evidence" placeholder="Masukkan barang bukti, jumlah, jenis, lokasi ditemukan, dan keterkaitannya dengan tersangka..."></textarea>
+      <textarea id="evidence"
+        placeholder="Masukkan barang bukti, jumlah, jenis, lokasi ditemukan, dan keterkaitannya dengan tersangka..."></textarea>
     </div>
+
     <div class="field">
       <label for="documentation">Dokumentasi dan Keterangan Tambahan</label>
-      <textarea id="documentation" placeholder="Foto, inventaris, rekaman, atau referensi dokumentasi dalam MDT..."></textarea>
+      <textarea id="documentation"
+        placeholder="Foto, inventaris, rekaman, atau referensi dokumentasi dalam MDT..."></textarea>
     </div>
   </section>
 
   <section class="card">
     <h2>04 — Informasi Hukum</h2>
+
     <div class="field">
       <label for="charges">Pasal yang Dikenakan</label>
-      <textarea id="charges" placeholder="Tuliskan nomor pasal dan nama tindak pidana sesuai Penal Code yang berlaku..."></textarea>
-      <div class="hint">Pastikan nomor dan nama pasal sesuai Penal Code resmi server.</div>
+      <textarea id="charges"
+        placeholder="Tuliskan nomor pasal dan nama tindak pidana sesuai Penal Code yang berlaku..."></textarea>
+      <div class="hint">
+        Pastikan nomor dan nama pasal sesuai Penal Code resmi server.
+      </div>
     </div>
+
     <div class="field">
       <label for="witness">Keterangan Saksi</label>
-      <textarea id="witness" placeholder="Nama saksi dan keterangan yang relevan, jika tersedia..."></textarea>
+      <textarea id="witness"
+        placeholder="Nama saksi dan keterangan yang relevan, jika tersedia..."></textarea>
     </div>
+
     <div class="field">
       <label for="interrogation">Hasil Interogasi</label>
-      <textarea id="interrogation" placeholder="Ringkasan hasil interogasi atau referensi MDT/lampiran..."></textarea>
+      <textarea id="interrogation"
+        placeholder="Ringkasan hasil interogasi atau referensi MDT/lampiran..."></textarea>
     </div>
   </section>
 
   <section class="card">
     <h2>05 — Pengaturan Debrief</h2>
+
     <div class="grid">
       <div class="field">
         <label for="language">Bahasa</label>
@@ -243,6 +318,7 @@ footer {
           <option value="en">English</option>
         </select>
       </div>
+
       <div class="field">
         <label for="greeting">Salam Pembuka</label>
         <select id="greeting">
@@ -253,6 +329,7 @@ footer {
         </select>
       </div>
     </div>
+
     <div class="field">
       <label for="closing">Penutup</label>
       <textarea id="closing">Demikian debrief yang dapat saya sampaikan, Yang Mulia.
@@ -262,27 +339,54 @@ Terima kasih.</textarea>
 
   <section class="card">
     <h2>06 — Hasil Debrief</h2>
+
     <p class="result-note">
       Hasil dibuat berdasarkan informasi yang Anda masukkan.
       Periksa kembali fakta dan kesesuaian pasal sebelum digunakan di persidangan.
     </p>
+
     <div class="actions" style="margin-bottom:14px">
-      <button class="primary" onclick="generateDebrief()">Generate Debrief</button>
-      <button class="secondary" onclick="copyResult()">Copy All</button>
-      <button class="secondary" onclick="downloadResult()">Download TXT</button>
+      <button class="primary" onclick="generateDebrief()">
+        Generate Debrief
+      </button>
+      <button class="secondary" onclick="copyResult()">
+        Copy All
+      </button>
+      <button class="secondary" onclick="downloadResult()">
+        Download TXT
+      </button>
     </div>
-    <textarea id="result" placeholder="Hasil debrief akan muncul di sini..." spellcheck="true"></textarea>
+
+    <textarea id="result"
+      placeholder="Hasil debrief akan muncul di sini..."
+      spellcheck="true"></textarea>
+
     <div class="actions" style="margin-top:12px">
-      <button class="secondary" onclick="clearResult()">Clear Result</button>
-      <button class="secondary" onclick="resetForm()">Reset Form</button>
+      <button class="secondary" onclick="clearResult()">
+        Clear Result
+      </button>
+      <button class="secondary" onclick="resetForm()">
+        Reset Form
+      </button>
     </div>
+
     <p id="status" class="hint" aria-live="polite"></p>
   </section>
+
 </main>
 
 <footer>
-  AVL Debrief Generator · LSPD Advocacy & Legal Affairs Division
-  <br>Internal drafting assistance. Verify all case facts before court submission.
+  <div class="footer-brand">AVL DEBRIEF GENERATOR</div>
+  Advocacy & Legal Affairs Division
+  <br><br>
+
+  <strong>Developed by Kael Osteon</strong>
+  <br>
+  Los Santos Police Department
+
+  <br><br>
+  Internal drafting assistance. Verify all case facts
+  before court submission.
 </footer>
 
 <script>
@@ -311,6 +415,7 @@ function generateDebrief() {
 
   if (!isEnglish) {
     lines.push(get("greeting"));
+
     if (attorney) {
       lines.push(
         "Izinkan saya, " + attorney +
@@ -321,10 +426,17 @@ function generateDebrief() {
     }
 
     if (mdt) lines.push("Perkara ini tercatat dalam " + mdt + ".");
-    if (date) lines.push("Kejadian berlangsung pada tanggal " +
-      new Date(date + "T12:00:00").toLocaleDateString("id-ID", {
-        day: "numeric", month: "long", year: "numeric"
-      }) + ".");
+
+    if (date) {
+      const formattedDate = new Date(date + "T12:00:00")
+        .toLocaleDateString("id-ID", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        });
+      lines.push("Kejadian berlangsung pada tanggal " + formattedDate + ".");
+    }
+
     if (location) lines.push("Lokasi kejadian berada di " + location + ".");
     if (suspect) lines.push("Adapun pihak yang diproses dalam perkara ini adalah " + suspect + ".");
     if (ic) lines.push("Petugas / Incident Commander yang tercatat adalah " + ic + ".");
@@ -339,14 +451,22 @@ function generateDebrief() {
     addSection(lines, "Keterangan Saksi:", get("witness"));
     addSection(lines, "Hasil Interogasi:", get("interrogation"));
 
-    lines.push("", get("closing") ||
-      "Demikian debrief yang dapat saya sampaikan, Yang Mulia.\nTerima kasih.");
+    lines.push(
+      "",
+      get("closing") ||
+      "Demikian debrief yang dapat saya sampaikan, Yang Mulia.\nTerima kasih."
+    );
+
   } else {
     lines.push("Good day, Your Honor.");
+
     if (attorney) {
-      lines.push("Allow me, " + attorney +
-        ", acting as an LSPD Attorney, to present the debrief for this case.");
+      lines.push(
+        "Allow me, " + attorney +
+        ", acting as an LSPD Attorney, to present the debrief for this case."
+      );
     }
+
     if (mdt) lines.push("This case is recorded under " + mdt + ".");
     if (date) lines.push("The incident took place on " + date + ".");
     if (location) lines.push("The incident location was " + location + ".");
@@ -363,7 +483,10 @@ function generateDebrief() {
     addSection(lines, "Witness Statements:", get("witness"));
     addSection(lines, "Interrogation Results:", get("interrogation"));
 
-    lines.push("", "That concludes my debrief, Your Honor.\nThank you.");
+    lines.push(
+      "",
+      "That concludes my debrief, Your Honor.\nThank you."
+    );
   }
 
   document.getElementById("result").value = lines.join("\n");
@@ -373,10 +496,12 @@ function generateDebrief() {
 
 async function copyResult() {
   const result = get("result");
+
   if (!result) {
     alert("Belum ada hasil debrief untuk disalin.");
     return;
   }
+
   try {
     await navigator.clipboard.writeText(result);
     document.getElementById("status").textContent =
@@ -392,16 +517,23 @@ async function copyResult() {
 
 function downloadResult() {
   const result = get("result");
+
   if (!result) {
     alert("Generate debrief terlebih dahulu.");
     return;
   }
-  const blob = new Blob([result], { type: "text/plain;charset=utf-8" });
+
+  const blob = new Blob([result], {
+    type: "text/plain;charset=utf-8"
+  });
+
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
+
   a.href = url;
   a.download = "AVL-Debrief-" +
     (get("mdt").replace(/[^a-z0-9-_]/gi, "_") || "Report") + ".txt";
+
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -412,16 +544,26 @@ function clearResult() {
 }
 
 function resetForm() {
-  if (!confirm("Apakah Anda yakin ingin menghapus seluruh isian formulir?")) return;
+  if (!confirm("Apakah Anda yakin ingin menghapus seluruh isian formulir?")) {
+    return;
+  }
+
   document.querySelectorAll("main input, main textarea").forEach(el => {
-    if (el.id !== "result" && el.id !== "closing") el.value = "";
+    if (el.id !== "result" && el.id !== "closing") {
+      el.value = "";
+    }
   });
+
   document.getElementById("closing").value =
     "Demikian debrief yang dapat saya sampaikan, Yang Mulia.\nTerima kasih.";
+
   document.getElementById("language").value = "id";
   document.getElementById("greeting").selectedIndex = 0;
+
   clearResult();
 }
 </script>
+
 </body>
 </html>
+
